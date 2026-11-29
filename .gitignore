@@ -1,0 +1,28 @@
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# macOS and IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Scientific data and generated files
+storage/raw/
+storage/processed/
+storage/cache/
