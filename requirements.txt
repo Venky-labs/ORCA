@@ -8,3 +8,4 @@ httpx
 pydantic-settings
 shapely
 rasterio
+APScheduler==3.11.3

@@ -2,6 +2,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    CHL_RASTER_PATH: str = "/Users/venkatesh/Desktop/orca_chl.tif"
     SST_RASTER_PATH: str = "/Users/venkatesh/Desktop/orca_sst.tif"
 
     model_config = SettingsConfigDict(
