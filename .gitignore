@@ -1,11 +1,13 @@
-
 # Environment and secrets
 .env
 .env.*
 !.env.example
 
-# Python
+# Python environments
 .venv/
+venv/
+
+# Python cache
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -14,7 +16,7 @@ __pycache__/
 node_modules/
 dist/
 
-# macOS and IDE
+# IDE and OS
 .DS_Store
 .idea/
 .vscode/
@@ -23,6 +25,13 @@ dist/
 *.log
 
 # Scientific data and generated files
-storage/raw/
-storage/processed/
-storage/cache/
+storage/
+data/
+
+# Local raster files
+*.tif
+*.tiff
+*.geotiff
+
+# Local test output
+pfz_test.json
