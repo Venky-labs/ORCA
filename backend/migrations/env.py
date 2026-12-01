@@ -1,29 +1,33 @@
+import os
+
 from alembic import context
+from dotenv import load_dotenv
 from sqlalchemy import engine_from_config, pool
 
-from app.core.config import settings
-from app.db.database import Base
-from app.models.models import DataSource, IngestionRun, PFZFeature, RasterProduct
+from app.infrastructure.database.base import Base
+from app.modules.pfz import models
 
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+
+load_dotenv()
+
+database_url = os.getenv("DATABASE_URL")
+if not database_url:
+    raise RuntimeError("DATABASE_URL not configured")
+
+config.set_main_option("sqlalchemy.url", database_url)
+
 
 target_metadata = Base.metadata
 
 
-def include_object(object, name, type_, reflected, compare_to):
-    if type_ == "table":
-        return name in target_metadata.tables
-    return True
-
-
 def run_migrations_offline():
     context.configure(
-        url=settings.DATABASE_URL,
+        url=database_url,
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
-        include_object=include_object,
+        compare_type=True,
     )
 
     with context.begin_transaction():
@@ -41,7 +45,7 @@ def run_migrations_online():
         context.configure(
             connection=connection,
             target_metadata=target_metadata,
-            include_object=include_object,
+            compare_type=True,
         )
 
         with context.begin_transaction():

@@ -1,8 +1,11 @@
 fastapi
 uvicorn[standard]
 sqlalchemy
+geoalchemy2
 psycopg[binary]
 alembic
-geoalchemy2
+httpx
 pydantic-settings
-redis
+shapely
+rasterio
+APScheduler==3.11.3
